@@ -1,0 +1,277 @@
+{
+  "entities": {
+    "Recipe": {
+      "title": "Recipe",
+      "description": "A saved meal-prep recipe belonging to a user, with scalable ingredients and preparation steps.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of the recipe.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "description": "Meal category.",
+          "enum": ["Breakfast", "Lunch", "Dinner", "Snack"]
+        },
+        "prepMinutes": {
+          "type": "number",
+          "description": "Preparation time in minutes (0 to 720)."
+        },
+        "cookMinutes": {
+          "type": "number",
+          "description": "Cooking time in minutes (0 to 720)."
+        },
+        "baseServings": {
+          "type": "number",
+          "description": "Baseline serving yield for the listed ingredient amounts (1 to 24)."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Optional image URL or bundled asset path.",
+          "maxLength": 500
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the recipe is starred as a favorite."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional prep or storage notes.",
+          "maxLength": 600
+        },
+        "ingredients": {
+          "type": "array",
+          "description": "Bounded list of up to 40 ingredient objects { name, amount, unit, category }."
+        },
+        "steps": {
+          "type": "array",
+          "description": "Bounded list of up to 20 preparation step strings."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "category",
+        "prepMinutes",
+        "cookMinutes",
+        "baseServings",
+        "imageUrl",
+        "favorite",
+        "notes",
+        "ingredients",
+        "steps",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MealSlot": {
+      "title": "MealSlot",
+      "description": "A recipe scheduled onto a specific day and meal type within a 7-day calendar week.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "weekKey": {
+          "type": "string",
+          "description": "Monday ISO date key for the week (YYYY-MM-DD).",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "dayIndex": {
+          "type": "number",
+          "description": "Day index in the week from 0 (Monday) to 6 (Sunday)."
+        },
+        "mealType": {
+          "type": "string",
+          "description": "Meal slot type.",
+          "enum": ["breakfast", "lunch", "dinner"]
+        },
+        "recipeId": {
+          "type": "string",
+          "description": "Document ID of the scheduled recipe.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "servings": {
+          "type": "number",
+          "description": "Target serving count for this scheduled meal (1 to 24)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "weekKey",
+        "dayIndex",
+        "mealType",
+        "recipeId",
+        "servings",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomGroceryItem": {
+      "title": "CustomGroceryItem",
+      "description": "A manual grocery item added by the user for a specific week.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "weekKey": {
+          "type": "string",
+          "description": "Monday ISO date key for the week (YYYY-MM-DD).",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Item display name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "amount": {
+          "type": "number",
+          "description": "Numeric quantity (> 0 and <= 10000)."
+        },
+        "unit": {
+          "type": "string",
+          "description": "Unit label.",
+          "maxLength": 24
+        },
+        "category": {
+          "type": "string",
+          "description": "Grocery aisle category.",
+          "enum": [
+            "Produce",
+            "Meat & Seafood",
+            "Dairy & Eggs",
+            "Pantry & Grains",
+            "Spices & Condiments",
+            "Bakery"
+          ]
+        },
+        "checked": {
+          "type": "boolean",
+          "description": "Whether the item has been checked off."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "weekKey",
+        "name",
+        "amount",
+        "unit",
+        "category",
+        "checked",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GroceryCheck": {
+      "title": "GroceryCheck",
+      "description": "Completion state for an auto-compiled grocery item key within a week.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the owning user.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "weekKey": {
+          "type": "string",
+          "description": "Monday ISO date key for the week (YYYY-MM-DD).",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "itemKey": {
+          "type": "string",
+          "description": "Deterministic compiled item key.",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "checked": {
+          "type": "boolean",
+          "description": "Whether the auto-compiled item is collected."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": ["ownerId", "weekKey", "itemKey", "checked", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/recipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/Recipe" },
+      "description": "User-owned recipe library."
+    },
+    "/users/{userId}/mealSlots/{slotId}": {
+      "schema": { "$ref": "#/entities/MealSlot" },
+      "description": "User-owned scheduled meals on the 7-day weekly calendar."
+    },
+    "/users/{userId}/groceryItems/{itemId}": {
+      "schema": { "$ref": "#/entities/CustomGroceryItem" },
+      "description": "User-owned custom manual grocery items per week."
+    },
+    "/users/{userId}/groceryChecks/{checkId}": {
+      "schema": { "$ref": "#/entities/GroceryCheck" },
+      "description": "User-owned check-off states for auto-compiled grocery items per week."
+    }
+  }
+}
